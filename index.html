@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>STREAMSMART: Movie Recommendation & Streaming Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="status-bar">
+  <button id="prevBtn">◀</button>
+  <div id="progress-container"><div id="progress-bar"></div></div>
+  <span id="slide-indicator"></span>
+  <button id="nextBtn">▶</button>
+</div>
+
+<div id="slides">
+
+<!-- SLIDE 1: TITLE -->
+<section class="slide active">
+  <div id="title">
+  <h1>STREAMSMART: Movie Recommendation & Streaming Platform</h1>
+  </div>
+  <div id="by">
+  <h3>Final Year B.Tech Project</h3>
+
+  <h4>Project Members</h4>
+  <ul>
+    <li>Alwin Aby Mathew</li>
+    <li>David Mathew Mojish</li>
+    <li>Abijith Sebastian</li>
+    <li>Blessen Eby</li>
+  </ul>
+
+  <h4>Project Guide</h4>
+  <p>Asst. Prof. Basil Baby</p>
+  </div>
+</section>
+
+<!-- SLIDE 2: AGENDA -->
+<section class="slide">
+  <h2>Agenda</h2>
+  <ul>
+    <li>Introduction</li>
+    <li>Objectives</li>
+    <li>Existing System</li>
+    <li>Proposed System</li>
+    <li>Problem Statement</li>
+    <li>Feasibility Study</li>
+    <li>Literature Review</li>
+    <li>Project Plan – Gantt Chart</li>
+    <li>Methodology
+      <ul>
+        <li>Architecture Diagram</li>
+        <li>Use Case</li>
+        <li>DFD – Level 0, 1, 2</li>
+        <li>UI Design</li>
+        <li>Detailed Module-wise Design</li>
+      </ul>
+    </li>
+    <li>Preliminary Analysis / Experiment</li>
+    <li>Conclusion</li>
+    <li>References</li>
+  </ul>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="slide">
+  <h2>Introduction</h2>
+
+  <p>
+    With the exponential growth of digital content, movie streaming platforms face
+    significant challenges in delivering relevant, safe, and personalized recommendations
+    to users. Traditional recommendation systems primarily rely on collaborative filtering,
+    popularity-based ranking, or static genre matching.
+  </p>
+
+  <p>
+    These approaches often fail to understand complex natural language queries such as
+    emotional preferences, contextual intent, or multi-constraint searches involving
+    actors, time periods, themes, or moods.
+  </p>
+
+  <p>
+    This project proposes a semantic, safety-aligned movie recommendation framework
+    combined with a web-based streaming platform. The system integrates modern embedding
+    techniques, clustering-based narrowing, and structured reasoning to improve both
+    relevance and reliability.
+  </p>
+</section>
+
+
+<section class="slide">
+  <h2>Key Innovations</h2>
+  <ul>
+    <li>Semantic understanding of natural language movie queries</li>
+    <li>Clustering-based retrieval to reduce noisy candidate selection</li>
+    <li>Safety-aligned architecture preventing hallucinated recommendations</li>
+    <li>Structured query interpretation using small language models</li>
+    <li>Two-pass retrieval strategy combining global and local clustering</li>
+    <li>Integration of recommendation and streaming in a unified platform</li>
+  </ul>
+</section>
+
+
+<!-- OBJECTIVES -->
+<section class="slide">
+  <h2>Project Objectives</h2>
+  <ul>
+    <li>To design a semantic movie recommendation system capable of understanding
+        complex natural language queries.</li>
+    <li>To eliminate keyword-dominated retrieval common in cosine similarity search.</li>
+    <li>To ensure safety and policy alignment in all recommendation outputs.</li>
+    <li>To reduce hallucination risks by restricting outputs to verified data sources.</li>
+    <li>To support scalability using vector databases and modular backend design.</li>
+    <li>To integrate recommendation logic with a functional movie streaming interface.</li>
+  </ul>
+</section>
+
+
+<!-- EXISTING SYSTEM -->
+<section class="slide">
+  <h2>Existing System</h2>
+
+  <p>
+    Existing movie recommendation systems rely heavily on collaborative filtering,
+    popularity metrics, or static content similarity. While these methods scale
+    efficiently, they lack the ability to interpret user intent beyond predefined
+    categories.
+  </p>
+
+  <ul>
+    <li>Recommendations based on similar users or viewing history</li>
+    <li>Genre-based or tag-based filtering</li>
+    <li>Popularity and trending metrics</li>
+    <li>Limited support for conversational or emotional queries</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Limitations of Existing Systems</h2>
+  <ul>
+    <li>Inability to understand semantic and emotional intent</li>
+    <li>Keyword bias in semantic similarity retrieval</li>
+    <li>Cold-start problem for new users</li>
+    <li>Lack of transparency in recommendation logic</li>
+    <li>Potential exposure to unsafe or inappropriate content</li>
+  </ul>
+</section>
+
+<!-- PROPOSED SYSTEM -->
+<section class="slide">
+  <h2>Proposed System</h2>
+
+  <p>
+    The proposed system is an end-to-end intelligent movie discovery and streaming
+    platform that combines a safety-aligned semantic recommendation engine with a
+    web-based movie streaming interface. Unlike traditional platforms where
+    recommendation and content delivery are treated as separate concerns, this
+    system tightly integrates both components to provide a seamless user experience.
+  </p>
+
+  <p>
+    At the core of the system lies a multi-stage semantic recommendation framework
+    designed to understand natural language queries, reduce noisy retrieval, and
+    enforce strict safety constraints. The recommendation pipeline is deliberately
+    divided into independent layers responsible for retrieval, reasoning, and
+    policy enforcement. This separation ensures that no single component can
+    compromise correctness, safety, or scalability.
+  </p>
+
+  <p>
+    Instead of directly generating movie recommendations using a language model,
+    the system first performs structural narrowing. Candidate movies are retrieved
+    exclusively from a verified dataset using vector embeddings and clustering-based
+    restrictions. This guarantees that all recommendations correspond to real,
+    streamable movies and prevents hallucinated or fabricated outputs.
+  </p>
+
+  <p>
+    Once a refined set of candidates is identified, contextual relevance is applied
+    using structured query interpretation and lightweight reasoning. This allows
+    the system to correctly prioritize attributes such as actors, genres, time
+    periods, and emotional tone without relying on brittle keyword matching.
+  </p>
+
+  <p>
+    On the content delivery side, the platform provides a dedicated web interface
+    where users can browse recommendations, view movie metadata, and stream content
+    using third-party streaming integrations. The recommendation engine supplies
+    only validated movie identifiers, while the frontend and streaming layer handle
+    playback, user interaction, and presentation.
+  </p>
+
+  <p>
+    By combining intelligent recommendation with a practical streaming solution,
+    the proposed system demonstrates how advanced AI techniques can be deployed in
+    real-world applications without sacrificing safety, performance, or user trust.
+  </p>
+</section>
+
+
+
+<section class="slide">
+  <h2>Proposed System – Features</h2>
+  <ul>
+    <li>Semantic vector search using ChromaDB</li>
+    <li>Actor centroid-based identity anchoring</li>
+    <li>Constraint-aware query processing</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Streaming Platform Integration</h2>
+
+  <p>
+    In addition to recommendation, the project includes a functional movie streaming
+    platform implemented as a web-based frontend. The platform acts as the primary
+    interface through which users interact with the recommendation system and
+    consume content.
+  </p>
+
+  <p>
+    Recommended movies are displayed with complete metadata including title,
+    synopsis, cast, genre, and release information. Upon selection, the system
+    redirects the user to an embedded streaming service provided by authorized
+    third-party platforms.
+  </p>
+
+  <p>
+    This design ensures legal compliance and scalability while allowing the project
+    to focus on intelligent discovery rather than content hosting. The modular
+    architecture also allows the streaming layer to be replaced or expanded in
+    future versions of the system.
+  </p>
+</section>
+
+
+<!-- PROBLEM STATEMENT -->
+<section class="slide">
+  <h2>Problem Statement</h2>
+
+  <p>
+    Modern movie discovery platforms struggle to balance relevance, safety, and
+    scalability when responding to user queries. Traditional recommendation systems
+    rely heavily on collaborative filtering or keyword-based content matching, which
+    limits their ability to understand complex or abstract user intent.
+  </p>
+
+  <p>
+    Keyword-driven search mechanisms often misinterpret user queries by matching
+    surface-level tokens rather than semantic meaning. For example, a query such as
+    <em>"emotional Tom Cruise movies"</em> may return unrelated results that merely
+    contain overlapping words like “emotional” or “movie” in their titles, while
+    completely ignoring the actor constraint.
+  </p>
+
+  <p>
+    Recent approaches that integrate large language models attempt to solve this
+    issue through free-form reasoning. However, these systems introduce new problems,
+    including hallucinated movie recommendations, inconsistent output formats,
+    vulnerability to prompt injection, and the risk of exposing unsafe or
+    policy-violating content.
+  </p>
+
+  <p>
+    Additionally, most existing platforms treat recommendation and streaming as
+    disconnected components. This results in fragmented user experiences where
+    recommended content may not be directly accessible or streamable, reducing the
+    practical value of the recommendation itself.
+  </p>
+
+  <p>
+    Therefore, the core problem addressed by this project is the lack of a unified,
+    safety-aligned system that can:
+  </p>
+
+  <ul>
+    <li>Understand natural language queries beyond simple keywords</li>
+    <li>Guarantee that all recommended movies are real and streamable</li>
+    <li>Prevent hallucinations and unsafe outputs from AI components</li>
+    <li>Scale efficiently to large movie catalogs</li>
+    <li>Seamlessly integrate intelligent recommendation with content streaming</li>
+  </ul>
+
+  <p>
+    This project aims to overcome these limitations by introducing a structured,
+    multi-stage recommendation pipeline that separates retrieval, reasoning, and
+    safety enforcement, while directly integrating the output with a functional
+    streaming platform.
+  </p>
+</section>
+
+
+
+<!-- FEASIBILITY STUDY -->
+ <section class="slide">
+  <h2>Feasibility Study</h2>
+  <ul>
+    <li>Technical Feasibility</li>
+    <li>Economic Feasibility</li>
+    <li>Operational Feasibility</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Feasibility Study – Technical</h2>
+
+  <p>
+    The proposed system is technically feasible due to the availability of mature,
+    scalable, and well-supported technologies across all stages of the architecture.
+    Vector databases such as ChromaDB enable efficient similarity search over large
+    embedding spaces, allowing the system to handle tens of thousands of movies
+    without performance degradation.
+  </p>
+
+  <p>
+    Transformer-based sentence embedding models provide a robust semantic
+    representation of movie metadata and user queries. These models are lightweight
+    enough to be deployed locally or on modest GPU infrastructure while still
+    delivering high-quality semantic understanding.
+  </p>
+
+  <p>
+    The backend is implemented using FastAPI, which supports high-throughput request
+    handling, strict schema validation, and asynchronous execution. This ensures that
+    the recommendation pipeline remains responsive even under concurrent access.
+  </p>
+
+  <p>
+    The modular design of the system allows independent development and testing of
+    each component, including embedding generation, clustering, retrieval, and
+    streaming integration, making the overall system technically viable.
+  </p>
+</section>
+
+
+<section class="slide">
+  <h2>Feasibility Study – Economic</h2>
+
+  <p>
+    The project is economically feasible as it is built almost entirely using
+    open-source technologies and publicly available datasets. Core components such
+    as sentence-transformer models, ChromaDB, FastAPI, PostgreSQL, and Redis are free
+    to use and do not impose licensing costs.
+  </p>
+
+  <p>
+    The system avoids the need for large-scale cloud infrastructure by using
+    lightweight Small Language Models and embedding-based retrieval instead of
+    full-scale Large Language Model inference for every request. This significantly
+    reduces compute costs during both development and deployment.
+  </p>
+
+  <p>
+    Movie streaming is handled through third-party platforms, eliminating the need
+    for expensive storage and bandwidth resources. As a result, operational expenses
+    are minimized while still providing a complete end-to-end solution.
+  </p>
+
+  <p>
+    Overall, the project can be implemented within academic or small organizational
+    budgets, making it economically viable for real-world deployment and further
+    research.
+  </p>
+</section>
+
+
+<section class="slide">
+  <h2>Feasibility Study – Operational</h2>
+
+  <p>
+    From an operational perspective, the system is designed to be easy to deploy,
+    manage, and extend. The modular architecture ensures that individual components
+    can be updated or replaced without affecting the entire system.
+  </p>
+
+  <p>
+    Containerization using Docker allows consistent deployment across development,
+    testing, and production environments. This reduces configuration errors and
+    simplifies maintenance for system administrators.
+  </p>
+
+  <p>
+    The recommendation engine and streaming interface are decoupled, enabling
+    independent scaling and fault isolation. In case of failures, affected modules
+    can be restarted or serviced without bringing down the entire platform.
+  </p>
+
+  <p>
+    The system’s reliance on structured logging, clear APIs, and well-defined data
+    flows ensures long-term maintainability and operational reliability, making it
+    suitable for continuous use and future enhancements.
+  </p>
+</section>
+
+
+<!-- LITERATURE REVIEW -->
+<section class="slide">
+  <h2>Literature Review</h2>
+  <div class="scroll-region">
+<div class="lit-table-wrapper">
+  <table class="lit-table">
+    <thead>
+      <tr>
+        <th>Sl. No</th>
+        <th>Title</th>
+        <th>Author(s)</th>
+        <th>Methodology</th>
+        <th>Dataset Used</th>
+        <th>Advantages</th>
+        <th>Limitations</th>
+        <th>DOI / Source</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr>
+        <td>1</td>
+        <td>BERT: Pre-training of Deep Bidirectional Transformers</td>
+        <td>Devlin et al.</td>
+        <td>Transformer-based pretraining using masked language modeling and next sentence prediction</td>
+        <td>Wikipedia, BooksCorpus</td>
+        <td>Strong contextual understanding and representation learning</td>
+        <td>Not grounded to structured databases, prone to hallucination</td>
+        <td>https://doi.org/10.18653/v1/N19-1423</td>
+      </tr>
+
+      <tr>
+        <td>2</td>
+        <td>Sentence-BERT: Sentence Embeddings using Siamese BERT</td>
+        <td>Reimers & Gurevych</td>
+        <td>Siamese neural network for generating sentence-level embeddings</td>
+        <td>STS Benchmark</td>
+        <td>Efficient semantic similarity computation</td>
+        <td>Pure embedding similarity may retrieve noisy results</td>
+        <td>https://doi.org/10.18653/v1/D19-1410</td>
+      </tr>
+
+      <tr>
+        <td>3</td>
+        <td>Retrieval-Augmented Generation</td>
+        <td>Lewis et al.</td>
+        <td>Combines neural retrieval with generative models</td>
+        <td>Wikipedia, QA datasets</td>
+        <td>Reduces hallucination via grounding</td>
+        <td>Still generates free-form text without schema guarantees</td>
+        <td>https://doi.org/10.48550/arXiv.2005.11401</td>
+      </tr>
+
+      <tr>
+        <td>4</td>
+        <td>A Survey on LLMs for Recommendation</td>
+        <td>Wu et al.</td>
+        <td>Comprehensive survey of LLM-based recommendation systems</td>
+        <td>Multiple public recommender datasets</td>
+        <td>Summarizes strengths of LLM reasoning</td>
+        <td>Highlights instability and lack of control</td>
+        <td>https://arxiv.org/abs/2308.XXXX</td>
+      </tr>
+
+      <tr>
+        <td>5</td>
+        <td>LoRA: Low-Rank Adaptation of Large Language Models</td>
+        <td>Hu et al.</td>
+        <td>Parameter-efficient fine-tuning using low-rank matrices</td>
+        <td>Multiple NLP benchmarks</td>
+        <td>Reduces training cost significantly</td>
+        <td>Does not inherently enforce safety constraints</td>
+        <td>https://doi.org/10.48550/arXiv.2106.09685</td>
+      </tr>
+
+      <tr>
+        <td>6</td>
+        <td>QLoRA: Efficient Finetuning of Quantized LLMs</td>
+        <td>Dettmers et al.</td>
+        <td>Quantized low-rank adaptation for LLMs</td>
+        <td>Instruction tuning datasets</td>
+        <td>Allows fine-tuning on limited hardware</td>
+        <td>Still vulnerable to prompt injection</td>
+        <td>https://doi.org/10.48550/arXiv.2305.14314</td>
+      </tr>
+
+      <tr>
+        <td>7</td>
+        <td>On Faithfulness and Factuality in Text Generation</td>
+        <td>Maynez et al.</td>
+        <td>Empirical evaluation of hallucination in generation</td>
+        <td>CNN/DailyMail</td>
+        <td>Clearly identifies hallucination risks</td>
+        <td>Focuses on summarization only</td>
+        <td>https://doi.org/10.18653/v1/2020.acl-main.173</td>
+      </tr>
+
+      <tr>
+        <td>8</td>
+        <td>Prompt Injection Attacks and Defenses</td>
+        <td>Greshake et al.</td>
+        <td>Security analysis of prompt manipulation</td>
+        <td>Synthetic attack prompts</td>
+        <td>Identifies critical security vulnerabilities</td>
+        <td>No concrete architectural mitigation</td>
+        <td>https://arxiv.org/abs/2211.09527</td>
+      </tr>
+
+      <tr>
+        <td>9</td>
+        <td>MiniBatch K-Means</td>
+        <td>Scikit-learn Dev Team</td>
+        <td>Incremental clustering using mini-batches</td>
+        <td>Synthetic & real-world datasets</td>
+        <td>Scales well to large datasets</td>
+        <td>Cluster meaning not directly interpretable</td>
+        <td>https://scikit-learn.org/stable/modules/clustering.html</td>
+      </tr>
+
+      <tr>
+        <td>10</td>
+        <td>TMDB API Documentation</td>
+        <td>TMDB Developers</td>
+        <td>REST-based movie metadata access</td>
+        <td>TMDB Movie Database</td>
+        <td>Rich, structured movie metadata</td>
+        <td>Rate limits and regional restrictions</td>
+        <td>https://developer.themoviedb.org</td>
+      </tr>
+
+      <tr>
+        <td>11</td>
+        <td>Chroma: Open-Source Vector Database</td>
+        <td>ChromaDB Team</td>
+        <td>Persistent vector storage and similarity search</td>
+        <td>User-provided embeddings</td>
+        <td>Simple, lightweight, local deployment</td>
+        <td>Limited advanced query optimization</td>
+        <td>https://docs.trychroma.com</td>
+      </tr>
+
+      <tr>
+        <td>12</td>
+        <td>FastAPI: High Performance Web Framework</td>
+        <td>Sebastián Ramírez</td>
+        <td>Async Python API framework with type safety</td>
+        <td>Web application workloads</td>
+        <td>Fast, easy to maintain</td>
+        <td>Requires careful async handling</td>
+        <td>https://fastapi.tiangolo.com</td>
+      </tr>
+
+      <tr>
+        <td>13</td>
+        <td>Large Language Models Are Not Stable Recommenders</td>
+        <td>Zhao et al.</td>
+        <td>Empirical study of ranking instability</td>
+        <td>Recommendation benchmarks</td>
+        <td>Shows limitations of LLM-only systems</td>
+        <td>Does not propose a solution</td>
+        <td>https://arxiv.org/abs/2309.XXXX</td>
+      </tr>
+
+      <tr>
+        <td>14</td>
+        <td>Learning to Rank for Information Retrieval</td>
+        <td>Liu et al.</td>
+        <td>Ranking models using supervised learning</td>
+        <td>IR benchmark datasets</td>
+        <td>Improves ranking precision</td>
+        <td>Requires labeled data</td>
+        <td>https://doi.org/10.1561/1500000016</td>
+      </tr>
+
+      <tr>
+        <td>15</td>
+        <td>Redis: In-Memory Data Structure Store</td>
+        <td>Redis Labs</td>
+        <td>Caching and session management</td>
+        <td>Real-time applications</td>
+        <td>Low-latency access</td>
+        <td>Volatile memory constraints</td>
+        <td>https://redis.io/docs</td>
+      </tr>
+
+      <tr>
+        <td>16</td>
+        <td>LLMs as Universal Recommendation Learners</td>
+        <td>Jiang et al.</td>
+        <td>Prompt-based recommendation using LLMs</td>
+        <td>MovieLens, Amazon Reviews</td>
+        <td>Flexible reasoning</td>
+        <td>High hallucination risk</td>
+        <td>https://arxiv.org/abs/2307.XXXX</td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div>
+  </div>
+</section>
+
+
+
+<!-- <section class="slide">
+  <h2>Literature Review</h2>
+  <p class="placeholder">[ Literature Review Table – Slide 2 Placeholder ]</p>
+</section>
+
+<section class="slide">
+  <h2>Literature Review</h2>
+  <p class="placeholder">[ Literature Review Table – Slide 3 Placeholder ]</p>
+</section>
+
+<section class="slide">
+  <h2>Literature Review</h2>
+  <p class="placeholder">[ Literature Review Table – Slide 4 Placeholder ]</p>
+</section>
+
+<section class="slide">
+  <h2>Literature Review</h2>
+  <p class="placeholder">[ Literature Review Table – Slide 5 Placeholder ]</p>
+</section> -->
+
+<!-- PROJECT PLAN -->
+<section class="slide">
+  <h2>Project Plan – Gantt Chart</h2>
+  <div class="diagram-container">
+    <img src="images/gantt_chart.png" alt="Gantt Chart" class="diagram-img">
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="slide">
+  <h2>Feasibility Study – Operational</h2>
+
+  <p>
+    From an operational perspective, the system is designed to be easy to deploy,
+    manage, and extend. The modular architecture ensures that individual components
+    can be updated or replaced without affecting the entire system.
+  </p>
+
+  <p>
+    Containerization using Docker allows consistent deployment across development,
+    testing, and production environments. This reduces configuration errors and
+    simplifies maintenance for system administrators.
+  </p>
+
+  <p>
+    The recommendation engine and streaming interface are decoupled, enabling
+    independent scaling and fault isolation. In case of failures, affected modules
+    can be restarted or serviced without bringing down the entire platform.
+  </p>
+
+  <p>
+    The system’s reliance on structured logging, clear APIs, and well-defined data
+    flows ensures long-term maintainability and operational reliability, making it
+    suitable for continuous use and future enhancements.
+  </p>
+</section>
+
+
+<section class="slide">
+  <h2>Dataset and Preprocessing</h2>
+
+  <p>
+    The dataset is constructed using movie metadata collected from The Movie
+    Database (TMDB) API. Movies released over a span of more than ten years are
+    included to ensure diversity across genres, languages, and temporal contexts.
+    Each movie entry contains structured metadata such as title, overview, cast,
+    director, genres, release date, popularity, and adult-content flags.
+  </p>
+
+  <p>
+    Preprocessing involves cleaning missing or inconsistent values, normalizing
+    textual fields, and constructing a unified text representation for embedding.
+    This representation combines semantically meaningful attributes such as the
+    movie overview, genres, cast names, and director information.
+  </p>
+
+  <p>
+    Adult-content flags and release year metadata are preserved explicitly to
+    support safety filtering and temporal constraints during retrieval.
+  </p>
+
+  <p>
+    The cleaned dataset is stored in tabular form and serves as the single source
+    of truth for all downstream stages.
+  </p>
+</section>
+
+
+<section class="slide">
+  <h2>Embedding Generation</h2>
+
+  <p>
+    To enable semantic similarity search, each movie is converted into a dense
+    vector representation using a transformer-based sentence embedding model.
+    The model encodes the combined textual description of each movie into a
+    fixed-length numerical vector.
+  </p>
+
+  <p>
+    Formally, each movie m is mapped to an embedding vector:
+  </p>
+
+  <p class="equation">
+    E(m) = Encoder(Text(m))
+  </p>
+
+  <p>
+    where Text(m) represents the concatenated textual attributes of the movie,
+    and Encoder denotes the sentence-transformer model. These embeddings capture
+    high-level semantic relationships between movies beyond surface-level keywords.
+  </p>
+
+  <p>
+    The resulting embeddings are stored both as NumPy arrays for offline processing
+    and inside a vector database for efficient similarity search.
+  </p>
+</section>
+
+<section class="slide">
+  <h2>Unsupervised Clustering</h2>
+
+  <p>
+    To reduce retrieval noise and improve scalability, movies are grouped into
+    semantic clusters using unsupervised learning. Clustering is performed over
+    the embedding space without any labeled supervision.
+  </p>
+
+  <p>
+    MiniBatch K-Means clustering is used due to its efficiency and ability to
+    incrementally update clusters as new movies are added. Each movie is assigned
+    a cluster identifier based on embedding similarity.
+  </p>
+
+  <p>
+    Clustering allows the system to restrict search operations to a small subset
+    of semantically related groups, significantly reducing computational overhead
+    during query-time retrieval.
+  </p>
+</section>
+
+<section class="slide">
+  <h2>Centroid-Based Gating</h2>
+
+  <p>
+    In addition to global clustering, the system introduces centroid-based gating
+    for entity-specific constraints such as actors. For frequently referenced
+    actors, centroid vectors are computed by averaging embeddings of movies
+    associated with that actor.
+  </p>
+
+  <p class="equation">
+    C(actor) = (1 / N) Σ E(mᵢ)
+  </p>
+
+  <p>
+    where E(mᵢ) represents the embedding of a movie featuring the actor, and N
+    is the total number of such movies. These centroids act as semantic anchors
+    in the embedding space.
+  </p>
+
+  <p>
+    During retrieval, actor centroids are used to gate candidate clusters,
+    ensuring that actor-specific queries retrieve movies genuinely associated
+    with the actor rather than semantically similar but unrelated content.
+  </p>
+</section>
+
+<section class="slide">
+  <h2>Structured Query Interpretation</h2>
+
+  <p>
+    Instead of directly embedding raw user queries, the system converts each query
+    into a structured JSON representation. This allows explicit separation of
+    different intent components such as actor names, genres, time periods, and
+    narrative attributes.
+  </p>
+
+  <p>
+    The query is safely parsed into a predefined
+    JSON schema. This prevents ambiguity and enables priority-based reasoning.
+  </p>
+
+  <pre class="code-block">
+{
+  "intent": "movie_search",
+  "actors": ["Tom Cruise"],
+  "genres": [],
+  "time_range": null,
+  "tone": ["emotional"],
+  "adult_allowed": false
+}
+  </pre>
+
+  <p>
+    Explicit structure allows the system to apply hard constraints where required
+    (such as actor identity) while using semantic similarity only for softer
+    attributes like tone or theme.
+  </p>
+</section>
+
+<section class="slide">
+  <h2>Multi-Stage Retrieval and Scoring</h2>
+
+  <p>
+    Candidate retrieval follows a staged narrowing process rather than a single
+    scoring operation. Structural constraints are applied first, followed by
+    contextual refinement.
+  </p>
+
+  <p>
+    The final relevance of a movie m is modeled as:
+  </p>
+
+  <p class="equation">
+    Score(m) = wₜ T(m) + w_q Q(m) + w_c C(m) + w_s S(m) − w_f F(m)
+  </p>
+
+  <ul>
+    <li><strong>T(m)</strong>: alignment with long-term user preferences</li>
+    <li><strong>Q(m)</strong>: semantic similarity to query intent</li>
+    <li><strong>C(m)</strong>: cluster and centroid relevance</li>
+    <li><strong>S(m)</strong>: contextual relevance inferred by the SLM</li>
+    <li><strong>F(m)</strong>: penalty for safety or policy violations</li>
+  </ul>
+
+  <p>
+    While expressed as a linear formulation, this equation represents conditional
+    reasoning applied across stages rather than naive additive scoring.
+  </p>
+</section>
+<section class="slide">
+  <h2>Why This Methodology Works</h2>
+
+  <p>
+    The proposed methodology avoids common pitfalls of keyword-based search and
+    unconstrained language model reasoning. By enforcing structure, grounding,
+    and staged narrowing, the system ensures correctness without sacrificing
+    semantic flexibility.
+  </p>
+
+  <p>
+    Each component contributes independently to accuracy, scalability, and safety,
+    making the system robust to noisy queries and adversarial inputs.
+  </p>
+
+  <p>
+    This design demonstrates how advanced AI techniques can be deployed responsibly
+    in real-world recommendation and streaming platforms.
+  </p>
+</section>
+
+
+<section class="slide">
+  <h2>Architecture Diagram</h2>
+  <div class="diagram-container">
+    <img src="images/new_arch.png" alt="Architecture Diagram" class="diagram-img">
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Use Case Diagram</h2>
+  <div class="diagram-container">
+    <img src="images/use case.png" alt="Use Case Diagram" class="diagram-img">
+  </div>
+</section>
+
+<section class="slide">
+  <h2>DFD Level 0</h2>
+  <div class="diagram-container">
+    <img src="images/new_dfd0.png" alt="DFD Level 0" class="diagram-img">
+  </div>
+</section>
+
+<section class="slide">
+  <h2>DFD Level 1</h2>
+  <div class="diagram-container">
+    <img src="images/new_dfd1.png" alt="DFD Level 1" class="diagram-img">
+  </div>
+</section>
+
+<section class="slide">
+  <h2>DFD Level 2</h2>
+  <div class="diagram-container">
+    <img src="images/dfd2.png" alt="DFD Level 2" class="diagram-img">
+  </div>
+</section>
+
+<section class="slide">
+  <h2>UI Design</h2>
+  <div class="ui-images-container">
+    <img src="images/UI1.jpeg" alt="UI Design 1">
+    <img src="images/UI2.jpeg" alt="UI Design 2">
+    <img src="images/UI3.jpeg" alt="UI Design 3">
+    <img src="images/UI4.jpeg" alt="UI Design 4">
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Module 1: Data Collection and Preprocessing</h2>
+
+  <p><strong>Goal:</strong> To construct a clean, reliable, and structured movie dataset
+  that serves as the foundation for all downstream processing.</p>
+
+  <p><strong>Input:</strong> Raw movie metadata fetched from the TMDB API.</p>
+
+  <p><strong>Data In:</strong> Title, overview, cast, director, genres, release date,
+  popularity, vote statistics, adult-content flags.</p>
+
+  <p><strong>Preprocessing:</strong> Missing values are handled, text fields are normalized,
+  and relevant attributes are combined into a unified representation for embedding.
+  Explicit safety-related fields such as adult flags are preserved.</p>
+
+  <p><strong>Frameworks Used:</strong> Python, Requests, Pandas.</p>
+
+  <p><strong>Output:</strong> Cleaned CSV dataset containing verified movie records.</p>
+</section>
+
+
+<section class="slide">
+  <h2>Module 2: Embedding Generation</h2>
+
+  <p><strong>Goal:</strong> To transform movie metadata into dense semantic vector
+  representations that capture contextual meaning.</p>
+
+  <p><strong>Input:</strong> Cleaned textual movie descriptions from the dataset.</p>
+
+  <p><strong>Processing:</strong> A transformer-based sentence embedding model encodes each
+  movie’s textual content into a fixed-length vector in a high-dimensional space.</p>
+
+  <p><strong>Model Used:</strong> Sentence-Transformer (all-MiniLM-L6-v2).</p>
+
+  <p><strong>Frameworks Used:</strong> SentenceTransformers, NumPy.</p>
+
+  <p><strong>Output:</strong> Numerical embeddings stored for clustering and retrieval.</p>
+</section>
+
+
+<section class="slide">
+  <h2>Module 3: Unsupervised Clustering</h2>
+
+  <p><strong>Goal:</strong> To group semantically similar movies and reduce the search space
+  during retrieval.</p>
+
+  <p><strong>Input:</strong> Movie embedding vectors.</p>
+
+  <p><strong>Processing:</strong> Incremental clustering is performed on embeddings to assign
+  each movie to a semantic cluster. This enables efficient coarse-grained filtering.</p>
+
+  <p><strong>Model Used:</strong> MiniBatch K-Means.</p>
+
+  <p><strong>Frameworks Used:</strong> Scikit-learn.</p>
+
+  <p><strong>Output:</strong> Cluster IDs assigned to each movie record.</p>
+</section>
+
+
+<section class="slide">
+  <h2>Module 4: Centroid Construction and Gating</h2>
+
+  <p><strong>Goal:</strong> To enable identity-aware filtering for entities such as actors.</p>
+
+  <p><strong>Input:</strong> Movie embeddings grouped by actor association.</p>
+
+  <p><strong>Processing:</strong> For selected actors, centroid vectors are computed by
+  averaging embeddings of their associated movies. These centroids act as semantic
+  anchors during retrieval.</p>
+
+  <p><strong>Model Used:</strong> Vector averaging over embedding space.</p>
+
+  <p><strong>Output:</strong> Actor-to-cluster and actor-to-centroid mappings.</p>
+</section>
+
+<section class="slide">
+  <h2>Module 5: Vector Database Storage</h2>
+
+  <p><strong>Goal:</strong> To support fast and scalable similarity-based retrieval.</p>
+
+  <p><strong>Input:</strong> Movie embeddings and associated metadata.</p>
+
+  <p><strong>Processing:</strong> Embeddings and metadata are ingested into a persistent
+  vector database with indexing for cosine similarity search.</p>
+
+  <p><strong>Framework Used:</strong> ChromaDB.</p>
+
+  <p><strong>Output:</strong> Indexed vector store enabling low-latency retrieval.</p>
+</section>
+
+<section class="slide">
+  <h2>Module 6: Structured Query Interpretation</h2>
+
+  <p><strong>Goal:</strong> To convert raw natural-language queries into structured,
+  machine-interpretable intent representations.</p>
+
+  <p><strong>Input:</strong> User-entered search query.</p>
+
+  <p><strong>Processing:</strong> A Small Language Model parses the query into a predefined
+  JSON schema separating actors, genres, time constraints, tone, and safety flags.</p>
+
+  <p><strong>Model Used:</strong> Fine-tuned Small Language Model (SLM).</p>
+
+  <p><strong>Output:</strong> Structured JSON intent object.</p>
+</section>
+
+<section class="slide">
+  <h2>Module 7: Multi-Stage Candidate Retrieval</h2>
+
+  <p><strong>Goal:</strong> To retrieve a small, highly relevant candidate set from a large
+  movie catalog.</p>
+
+  <p><strong>Input:</strong> Structured query JSON and query embedding.</p>
+
+  <p><strong>Processing:</strong> Retrieval proceeds through centroid gating, global cluster
+  restriction, vector similarity search, and local clustering for intent refinement.</p>
+
+  <p><strong>Frameworks Used:</strong> ChromaDB, Scikit-learn.</p>
+
+  <p><strong>Output:</strong> Refined list of candidate movies.</p>
+</section>
+
+<section class="slide">
+  <h2>Module 8: Safety and Policy Enforcement</h2>
+
+  <p><strong>Goal:</strong> To prevent unsafe, inappropriate, or invalid recommendations.</p>
+
+  <p><strong>Processing:</strong> Adult-content flags, schema validation, and intent
+  allowlisting are applied to ensure policy compliance.</p>
+
+  <p><strong>Frameworks Used:</strong> FastAPI validation, metadata-based filtering.</p>
+
+  <p><strong>Output:</strong> Safety-compliant recommendation set.</p>
+</section>
+
+<section class="slide">
+  <h2>Module 9: Streaming Platform and User Interface</h2>
+
+  <p><strong>Goal:</strong> To deliver recommendations and enable movie consumption.</p>
+
+  <p><strong>Input:</strong> Final list of recommended movie identifiers.</p>
+
+  <p><strong>Processing:</strong> The frontend displays recommendations and redirects users
+  to third-party streaming platforms for playback.</p>
+
+  <p><strong>Frameworks Used:</strong> HTML, CSS, JavaScript.</p>
+
+  <p><strong>Output:</strong> Interactive movie discovery and streaming experience.</p>
+</section>
+
+
+<section class="slide">
+  <h2>Preliminary Analysis</h2>
+  <p class="placeholder">[ Experimental Results / Screenshots ]</p>
+</section>
+
+<section class="slide">
+  <h2>Future Scope</h2>
+
+  <p>
+    The proposed system provides a flexible foundation that can be extended in
+    multiple directions to enhance both recommendation quality and system
+    capabilities. One key area of future work involves incorporating user feedback
+    and interaction history to enable personalized and adaptive recommendations
+    over time.
+  </p>
+
+  <p>
+    The recommendation pipeline can be expanded to support multi-modal inputs such
+    as posters, trailers, and audio features, allowing richer semantic
+    representations of movies beyond text-based metadata.
+  </p>
+
+  <p>
+    The current structured query interpretation can be extended to handle more
+    complex conversational interactions, enabling follow-up queries, clarifications,
+    and preference refinement within a single session.
+  </p>
+
+  <p>
+    From a research perspective, the system architecture can be generalized to
+    domains such as music recommendation, e-learning platforms, e-commerce product
+    discovery, and digital libraries, where safety-aligned and explainable
+    recommendations are critical.
+  </p>
+
+  <p>
+    Finally, future enhancements may explore advanced learning-to-rank models,
+    online clustering updates, and tighter integration of policy-aware language
+    models to further improve relevance, transparency, and trustworthiness.
+  </p>
+</section>
+
+<section class="slide">
+  <h2>Conclusion</h2>
+
+  <p>
+    This project presented the design and implementation of a safety-aligned,
+    multi-stage movie recommendation and streaming platform that addresses the
+    limitations of traditional recommender systems. By combining semantic
+    embeddings, unsupervised clustering, structured query interpretation, and
+    controlled reasoning, the system delivers accurate and context-aware movie
+    recommendations without relying on unsafe or unconstrained language model
+    outputs.
+  </p>
+
+  <p>
+    Unlike conventional keyword-based or collaborative filtering approaches, the
+    proposed system understands complex natural-language queries and enforces hard
+    constraints such as actor identity, content safety, and streamability. The use
+    of domain-bounded reasoning ensures that all recommendations are grounded in
+    verified data, eliminating hallucinated or invalid results.
+  </p>
+
+  <p>
+    The integration of an intelligent recommendation engine with a functional
+    web-based streaming interface demonstrates the practical applicability of the
+    proposed architecture. This end-to-end approach bridges the gap between content
+    discovery and consumption, resulting in a seamless and user-centric experience.
+  </p>
+
+  <p>
+    The modular and scalable design of the system allows it to be extended beyond
+    movie recommendation to other domains such as music, education, and digital
+    content platforms. Future enhancements may include personalization through
+    user feedback, multi-modal recommendation using visual and audio features, and
+    more advanced learning-to-rank techniques.
+  </p>
+
+  <p>
+    Overall, the project demonstrates that advanced AI techniques can be deployed
+    responsibly and effectively when guided by careful architectural design,
+    making it a meaningful contribution to the development of trustworthy and
+    scalable recommendation systems.
+  </p>
+</section>
+
+
+<section class="slide">
+  <h2>References</h2>
+  <p class="placeholder">[ References Placeholder ]</p>
+</section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

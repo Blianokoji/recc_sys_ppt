@@ -1,0 +1,368 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #e5e7eb;
+  overflow: hidden;
+}
+
+/* ---------------- STATUS BAR ---------------- */
+
+#status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 52px;
+  width: 100%;
+  background: #020617;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 1000;
+}
+
+/* Progress on left */
+#progress-container {
+  width: 240px;
+  height: 6px;
+  background: #334155;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #38bdf8;
+  transition: width 0.3s ease;
+}
+
+/* Buttons on right */
+#slide-indicator {
+  margin-left: auto;
+  margin-right: 16px;
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+
+#prevBtn,
+#nextBtn {
+  background: #1e293b;
+  color: #e5e7eb;
+  border: none;
+  font-size: 1.2rem;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+#prevBtn:hover,
+#nextBtn:hover {
+  background: #334155;
+}
+
+/* ---------------- SLIDES ---------------- */
+
+#slides {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 52px);
+}
+
+.slide {
+  display: none;
+  padding: 64px 90px;
+  width: 100%;
+  height: 100%;
+}
+
+.slide.active {
+  display: block;
+}
+/* ===============================
+   Literature Review Table Wrapper
+   =============================== */
+
+.lit-table-wrapper {
+  max-height: 70vh;          /* vertical scroll */
+  max-width: 100%;
+  overflow: auto;            /* both directions */
+  border: 2px solid #666;
+  margin-top: 30px;
+  background-color: #121212; /* dark container */
+  padding: 10px;
+}
+
+/* ===============================
+   Literature Review Table
+   =============================== */
+
+.lit-table {
+  width: 1400px;             /* forces horizontal scroll */
+  border-collapse: collapse;
+  font-size: 18px;
+  color: #eaeaea;
+  table-layout: fixed;
+  background-color: #1a1a1a;
+}
+
+/* Header */
+.lit-table th {
+  border: 2px solid #888;
+  padding: 14px 12px;
+  background-color: #222;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Cells */
+.lit-table td {
+  border: 1.5px solid #555;
+  padding: 14px 12px;
+  vertical-align: top;
+  word-wrap: break-word;
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+/* Column widths */
+.lit-table th:nth-child(1),
+.lit-table td:nth-child(1) {
+  width: 60px;
+  text-align: center;
+}
+
+.lit-table th:nth-child(2),
+.lit-table td:nth-child(2) {
+  width: 220px;
+}
+
+.lit-table th:nth-child(3),
+.lit-table td:nth-child(3) {
+  width: 180px;
+}
+
+.lit-table th:nth-child(4),
+.lit-table td:nth-child(4) {
+  width: 260px;
+}
+
+.lit-table th:nth-child(5),
+.lit-table td:nth-child(5) {
+  width: 200px;
+}
+
+.lit-table th:nth-child(6),
+.lit-table td:nth-child(6) {
+  width: 240px;
+}
+
+.lit-table th:nth-child(7),
+.lit-table td:nth-child(7) {
+  width: 240px;
+}
+
+.lit-table th:nth-child(8),
+.lit-table td:nth-child(8) {
+  width: 100px;
+  text-align: center;
+}
+
+/* Zebra striping (dark) */
+.lit-table tbody tr:nth-child(even) {
+  background-color: #202020;
+}
+
+.lit-table tbody tr:nth-child(odd) {
+  background-color: #181818;
+}
+
+/* Hover highlight (for demo) */
+.lit-table tbody tr:hover {
+  background-color: #2a2a2a;
+}
+/* ===============================
+   Scroll Region (Slide-safe)
+   =============================== */
+
+.scroll-region {
+  height: calc(100vh - 180px); /* leaves space for header + navbar */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 10px;
+}
+
+/* Smooth scrolling */
+.scroll-region {
+  scrollbar-width: thin;
+  scrollbar-color: #888 #1a1a1a;
+}
+
+/* Chrome / Edge scrollbar */
+.scroll-region::-webkit-scrollbar {
+  width: 10px;
+}
+
+.scroll-region::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.scroll-region::-webkit-scrollbar-thumb {
+  background-color: #666;
+  border-radius: 6px;
+}
+
+/* ===============================
+   Table Wrapper (Horizontal Scroll)
+   =============================== */
+
+.lit-table-wrapper {
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 2px solid #666;
+  background-color: #121212;
+  padding: 10px;
+}
+
+/* ---------------- TYPOGRAPHY ---------------- */
+
+h1 {
+  font-size: 3.2rem;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 2.4rem;
+  margin-bottom: 24px;
+  color: #38bdf8;
+}
+
+h3 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+p {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  max-width: 1100px;
+}
+
+ul, ol {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin-left: 28px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* ---------------- TITLE SLIDE ---------------- */
+
+.title-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.title-slide h1 {
+  font-size: 3.8rem;
+  max-width: 1100px;
+}
+
+.members, .guide {
+  margin-top: 24px;
+}
+
+.members p,
+.guide p {
+  font-size: 1.2rem;
+}
+
+/* ---------------- PLACEHOLDERS ---------------- */
+
+.placeholder {
+  border: 2px dashed #64748b;
+  padding: 40px;
+  text-align: center;
+  font-size: 1.3rem;
+  color: #94a3b8;
+}
+
+/* ---------------- EQUATION ---------------- */
+
+.equation {
+  font-size: 1.6rem;
+  background: #020617;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  display: inline-block;
+}
+
+
+/* ---------------- UI IMAGES ---------------- */
+.ui-images-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.ui-images-container img {
+  flex: 1;
+  max-width: 24%;
+  height: auto;
+  border-radius: 6px;
+  object-fit: contain;
+  border: 1px solid #334155;
+}
+
+#title{
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+} 
+
+#by{
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: end;
+  height: 20vh;
+}
+
+
+/* ---------------- DIAGRAM IMAGES ---------------- */
+.diagram-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 80%; /* occupy most of the slide height */
+}
+
+.diagram-img {
+  max-width: 100%;
+  max-height: 65vh; /* Prevent overflowing slide */
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  border: 1px solid #334155;
+}
